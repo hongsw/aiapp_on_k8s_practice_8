@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fastapi-backend
+  template:
+    metadata:
+      labels:
+        app: fastapi-backend
+    spec:
+      containers:
+      - name: fastapi-app
+        image: fastapi:latest
+        imagePullPolicy: Never  # 로컬 이미지만 사용
+        ports:
+        - containerPort: 80
+        env:
+        - name: ENV
+          value: "production"
+        resources:
+          requests:
+            cpu: "250m"      # HPA 동작을 위한 CPU 요청 필수
+            memory: "128Mi"  # 메모리 요청
+          limits:
+            cpu: "500m"      # 최대 CPU 사용량
+            memory: "256Mi"  # 최대 메모리 사용량
